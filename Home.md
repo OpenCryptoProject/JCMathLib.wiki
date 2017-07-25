@@ -34,8 +34,63 @@ More specifically:
 * The mapping must be carefully done so that two local variables with the same underlying shared object are never used at the same time. As there is no concurrency in Java Card, we don't need to be worry of overlap by two executions of the same method. But the conflict within the same method can still arise and especially in the nested calls. To prevent corruption, every variable is logically locked before its use (fnc_add_nominator.lock()) and unlocked when not used anymore (fnc_add_nominator.unlock()). If the object is already locked, an exception is emitted. This way, it's very easy to detect the conflict. If detected, different mapping needs to be used or a number of underlying shared objects must be increased.
 * The locking is implemented as dedicated method lock() and unlock() of Bignat objects and via ObjectLocker class for plain arrays and other objects. 
 * The locking and unlocking also provide easy way how to prevent unintended information leak. The memory of shared object can be automatically erased on a lock on unlock (depending on configuration flags) inside lock() and unlock() function.
- 
-  
+```` java
+// Example use of locking
+fnc_add_x_p.lock(); // underlying array is cleared on lock() if required
+... // some code
+fnc_add_nominator.lock(); // Exception would be raised if fnc_add_x_p and fnc_add_nominator shares same underlaying object
+ech.fnc_add_nominator.clone(fnc_add_x_p);
+ech.fnc_add_nominator.mod_exp(TWO, this.theCurve.pBN);
+ech.fnc_add_nominator.mod_mult(fnc_add_nominator, THREE, this.theCurve.pBN);
+... // some code
+ech.fnc_add_nominator.unlock(); // underlying array is cleared on unlock() if required
+fnc_add_x_p.unlock();
+```` 
+
+
+### ObjectAllocator: Tradeoff between memory and speed for shared objects
+Although placing all library's helper arrays into RAM memory will result in maximum performance, about 1KB of RAM is consumed (for 256bits EC). For same cards or applications with high RAM demand make sense to move some (in extreme all) helper arrays into EEPROM in exchange to slower write times. Generally, this is difficult task as one needs to change code on many places and exchange _JCSystem.makeTransientByteArray()_ by operator _new_. Potentially many times as resulting setup needs to be tested on real cards.
+
+We simplified this task by use of custom allocator ObjectAllocator with easy specification of memory allocator for every single array. Helper objects like ECPoint_Helper and Bignat_Helper are delegating allocation to ObjectAllocator. By default, all helper arrays are allocated in RAM, but can be all moved to EEPROM simply by calling setAllAllocatorsEEPROM(). 
+Method setAllocatorsTradeoff() can be custom modified to place only arrays often used for write into RAM.
+
+```` java
+// Excerp from OCConfig constructor
+... 
+memAlloc = new ObjectAllocator();
+memAlloc.setAllAllocatorsRAM(); // default behavior, all helper arrays in RAM
+//if required, memory for helper objects and arrays can be in persistent memory to save RAM (or some tradeoff)       
+//ObjectAllocator.setAllAllocatorsEEPROM();  
+//ObjectAllocator.setAllocatorsTradeoff();
+        
+// Now allocate helper objects for BN and EC
+bnh = new Bignat_Helper(this);
+ech = new ECPoint_Helper(this);
+...
+````       
+
+
+
+## Prerequisities of used smart card
+
+* : JavaCard API, EC / RSA / memory
+
+## Compilation, upload, dependencies 
+  * ant-javacard
+  * GlobalPlatformPro
+
+## Examples
+* Example use for ECPoint operations
+* Example use for Bignat and Integer operations
+
+## Performance
+* Performance on real cards (table)
+
+## Performance profiler
+  * Prerequisities and caveats
+  * Setup and execution
+  * How to intepret results
+   
 
 
  
@@ -50,18 +105,3 @@ Note that Java Card programming is different from standard Java programming alth
  
 So don't be surprised to see some deviations from good Java programming practices. But if you will spot something incorrect, let us know please - possibly by pull request? :)
 
-
-* Prerequisities of used smart cards: JavaCard API, EC / RSA / memory
-* Compilation, upload, dependencies 
-  * ant-javacard
-  * GlobalPlatformPro
-* Performance on real cards (table)
-* Example use for ECPoint operations
-* Example use for Bignat and Integer operations
-* Memory management of shared objects and logical locking
-  * Easy to set RAM or EEPROM placement for array
-  * Allows for nuanced tradeoff between resource consumption (RAM is very limited, usually less than 3kB) and speed performance (data in RAM are written faster)
-* Performance profiler
-  * Prerequisities and caveats
-  * Setup and execution
-  * How to intepret results
