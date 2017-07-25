@@ -49,9 +49,9 @@ fnc_add_x_p.unlock();
 
 
 ### ObjectAllocator: Tradeoff between memory and speed for shared objects
-Although placing all library's helper arrays into RAM memory will result in maximum performance, about 1KB of RAM is consumed (for 256bits EC). For same cards or applications with high RAM demand make sense to move some (in extreme all) helper arrays into EEPROM in exchange to slower write times. Generally, this is difficult task as one needs to change code on many places and exchange _JCSystem.makeTransientByteArray()_ by operator _new_. Potentially many times as resulting setup needs to be tested on real cards.
+Although placing all library's helper arrays into RAM memory will result in maximum performance, about 1KB of RAM is consumed (for 256bits EC). For same cards or applications with high RAM, demand makes sense to move some (in extreme all) helper arrays into EEPROM in exchange to slower write times. Generally, this is difficult task as one needs to change code in many places and exchange _JCSystem.makeTransientByteArray()_ by operator _new_. Potentially many times as resulting setup needs to be tested on real cards.
 
-We simplified this task by use of custom allocator ObjectAllocator with easy specification of memory allocator for every single array. Helper objects like ECPoint_Helper and Bignat_Helper are delegating allocation to ObjectAllocator. By default, all helper arrays are allocated in RAM, but can be all moved to EEPROM simply by calling setAllAllocatorsEEPROM(). 
+We simplified this task by use of custom allocator ObjectAllocator with an easy specification of memory allocator for every single array. Helper objects like ECPoint_Helper and Bignat_Helper are delegating allocation to ObjectAllocator. By default, all helper arrays are allocated in RAM but can be all moved to EEPROM simply by calling setAllAllocatorsEEPROM(). 
 Method setAllocatorsTradeoff() can be custom modified to place only arrays often used for write into RAM.
 
 ```` java
