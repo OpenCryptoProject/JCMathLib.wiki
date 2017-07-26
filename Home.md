@@ -38,8 +38,7 @@ TODO: measurements for Bignat
 
 ### RAM memory overhead of the library and separate objects
 JCSystem.getAvailableMemory() method is used to obtain free memory before and after allocation of target object.
-The memory overhead of whole JCMathLib (helper arrays and objects) is measured in configuration set to support 256 bits EC.  
-Memory requirements neccessary to use single ECPoint and Bignat is also enumrated (both set to work with 256b values).
+The memory overhead of whole JCMathLib (helper arrays and objects) is measured in configuration set to support 256 bits EC. Memory requirements neccessary to use single ECPoint and Bignat is also enumerated (both set to work with 256b values).
 
 |               | NXP J2E081 | NXP J2D081 | G&D Smartcafe 6.0 | 
 | ------------- |-------------:| -----:| ----:|
