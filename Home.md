@@ -4,12 +4,12 @@ The JCMathLib is focused on the provision of low-level operations with large num
 
 ## The requirements 
 The JCMathLib requires the following features to be supported by used smart card to provide its full functionality:
-* Support for RSA cipher engine without any padding (ALG_RSA_NOPAD) [common]
-* Possibility to set RSA public exponent to value 2 [common]. If not supported, fast big number multiplication cannot be used. 
-* Possibility to set arbitrary public RSA exponent and modulus [common]. If not supported, fast modular exponentiation cannot be used.
-* Support for EC KeyPair with prime field (KeyPair.ALG_EC_FP) for required EC key length (e.g., 256b) [common on newer cards]. If not supported, only Bignat and Integer operations can be used. 
-* Support for KeyAgreement with plain (not hashed) output (ALG_EC_SVDP_DH_PLAIN) [only newer cards]. If not supported, ECPoint.multiplication() with large scalar cannot be used.
-* Enough RAM memory to store helper arrays and objects. For 256 bits EC, about 1KB is required [common]. If enough RAM is not available, (part of) helpers can be allocated in EEPROM in exchange for a lower computation speed. 
+* Support for RSA cipher engine without any padding (ALG_RSA_NOPAD) **[common]**
+* Possibility to set RSA public exponent to value 2 **[common]**. If not supported, fast big number multiplication cannot be used. 
+* Possibility to set arbitrary public RSA exponent and modulus **[common]**. If not supported, fast modular exponentiation cannot be used.
+* Support for EC KeyPair with prime field (KeyPair.ALG_EC_FP) for required EC key length (e.g., 256b) **[common on newer cards]**. If not supported, only Bignat and Integer operations can be used. 
+* Support for KeyAgreement with plain (not hashed) output (ALG_EC_SVDP_DH_PLAIN) **[only newer cards]**. If not supported, ECPoint.multiplication() with large scalar cannot be used.
+* Enough RAM memory to store helper arrays and objects. For 256 bits EC, about 1KB is required **[common]**. If enough RAM is not available, (part of) helpers can be allocated in EEPROM in exchange for a lower computation speed. 
 
 ## Performance
 The table below provides the performance of EC operations as measured on real smart cards. Provided measurements are an average from 1000 operation runs.
