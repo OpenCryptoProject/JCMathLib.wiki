@@ -1,8 +1,29 @@
-# Welcome to the JCMathLib wiki!
+# Welcome to the JCMathLib cryptographic library wiki
 
-## Main components of JCMathLib
-The JCMathLib is focused on the provision of low-level operations with large numbers (Bignat, Integer) and ECPoints which executes reasonably fast and requires only a decent amount of resources (especially transient RAM which is a scarse resource). The implementation is fully based on the public API and requires no proprietary functions.
+The JCMathLib is focused on the provision of low-level operations with large numbers (Bignat, Integer) and ECPoints which executes reasonably fast and requires only a decent amount of resources (especially transient RAM which is a scarse resource). The implementation is fully based on the public Java Card API and requires no proprietary functions.
 
+## The requirements 
+The JCMathLib requires the following features to be supported by used smart card to provide its full functionality:
+* Support for RSA cipher engine without any padding (ALG_RSA_NOPAD) [common]
+* Possibility to set RSA public exponent to value 2 [common]. If not supported, fast big number multiplication cannot be used. 
+* Possibility to set arbitrary public RSA exponent and modulus [common]. If not supported, fast modular exponentiation cannot be used.
+* Support for EC KeyPair with prime field (KeyPair.ALG_EC_FP) for required EC key length (e.g., 256b) [common on newer cards]. If not supported, only Bignat and Integer operations can be used. 
+* Support for KeyAgreement with plain (not hashed) output (ALG_EC_SVDP_DH_PLAIN) [only newer cards]. If not supported, ECPoint.multiplication() with large scalar cannot be used.
+* Enough RAM memory to store helper arrays and objects. For 256 bits EC, about 1KB is required [common]. If enough RAM is not available, (part of) helpers can be allocated in EEPROM in exchange for a lower computation speed. 
+
+## Performance
+The table below provides the performance of EC operations as measured on real smart cards. Provided measurements are an average from 1000 operation runs.
+
+| ECPoint operation (256b) | NXP J2E081 | NXP J2D081 | G&D Smartcafe 6.0 | 
+| ------------- |:-------------:| -----:| ----:|
+| randomize()   | 998 ms | ? ms  | 617 ms |
+| add(256b)     | 2995 ms |  ? ms | 2747 ms |
+| negation()    | 112 ms |  ? ms | 94 ms |
+| multiplication(256b) | 4157 ms |  ? ms | 3854 ms |
+
+TODO: measurements for Bignat
+
+## Main components of JCMathLib library
 The JCMathLib contains the following principal components: 
 #### Functional
 * Bignat.java - provides optimized implementation of big natural numbers (without sign). Multiple Bignats are usually allocated. 
@@ -54,6 +75,8 @@ Although placing all library's helper arrays into RAM memory will result in maxi
 We simplified this task by use of custom allocator ObjectAllocator with an easy specification of memory allocator for every single array. Helper objects like ECPoint_Helper and Bignat_Helper are delegating allocation to ObjectAllocator. By default, all helper arrays are allocated in RAM but can be all moved to EEPROM simply by calling setAllAllocatorsEEPROM(). 
 Method setAllocatorsTradeoff() can be custom modified to place only arrays often used for write into RAM.
 
+Note: If the allocated array is assigned to attribute declared as _static_, the access time is generally faster (roughly up to 20%), due to bypass of vital security component called Java Card firewall. However, such an array is then shared between **all** instances installed from the same package, resulting in a potential security problem. We do not use this optimization. If interested in such a speedup, make Bignat_Helper and ECPoint_Helper attributes _static_ and address them from code directly as Bignat_Helper.attribute_name. 
+
 ```` java
 // Excerp from OCConfig constructor
 ... 
@@ -69,12 +92,6 @@ ech = new ECPoint_Helper(this);
 ...
 ````       
 
-
-
-## Prerequisities of used smart card
-
-* : JavaCard API, EC / RSA / memory
-
 ## Compilation, upload, dependencies 
   * ant-javacard
   * GlobalPlatformPro
@@ -82,9 +99,6 @@ ech = new ECPoint_Helper(this);
 ## Examples
 * Example use for ECPoint operations
 * Example use for Bignat and Integer operations
-
-## Performance
-* Performance on real cards (table)
 
 ## Performance profiler
   * Prerequisities and caveats
