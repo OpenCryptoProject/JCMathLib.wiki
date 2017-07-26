@@ -10,7 +10,7 @@ PM.check(PM.TRAP_methodName_0);
 // another code to measure
 PM.check(PM.TRAP_methodName_0); 
 ````
-2. JCProfiler.jar tool is executed with parameter --setTraps against a source code with previously inserted generic traps. As a result, generic traps are personalized, require on-card classes and constants are added and complete client-side testing application is automatically generated. 
+2. JCProfiler.jar tool is executed with parameter --setTraps against a source code with previously inserted generic traps. As a result, generic traps are personalized, necessary on-card classes and constants are generated and complete client-side testing application is automatically created. 
 ```` java
 PM.check(PM.TRAP_methodName_1); 
 // some code to measure
