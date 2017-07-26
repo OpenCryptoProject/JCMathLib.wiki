@@ -11,7 +11,7 @@ The JCMathLib contains the following principal components:
 * ObjectLocker.java - management class for logical locking and unlocking of arrays and other objects. Used to detect the conflicting use of shared resource (e.g., memory array) in nested methods and also to automatically clear the sensitive intermediate values left from previous computation before or after use (or both).
 * Bignat_Helper.java - provides all helper pre-allocated arrays and objects necessary to implement the functionality of Bignat methods. As there is no concurrency in Java Card, all Bignat objects share single Bignat_Helper object.   
 * ECPoint_Helper.java - provides all helper pre-allocated arrays and objects necessary to implement the functionality of ECPoint methods. All ECPoint objects share single ECPoint_Helper object. ECPoint heavily utilizes Bignat objects.   
-* OCConfig.java - aggregation class for all helper objects listed above together with definitions of lengths as required for particular EC curve. The single OCConfig object is created.    
+* ECConfig.java - aggregation class for all helper objects listed above together with definitions of lengths as required for particular EC curve. The single ECConfig object is created.    
 * PM.java - Utility class for performance profiling. Contains a definition of performance trap constants and trap reaction for relevant of operation from Bignat and ECPoint. 
 * ReturnCodes.java - List of custom return codes returned by the library.
 * SecP256r1.java, P512r1.java - constants defining well-known elliptic curves.   
@@ -53,7 +53,7 @@ Method setAllocatorsTradeoff() can be custom modified to place only arrays often
 Note: If the allocated array is assigned to attribute declared as _static_, the access time is generally faster (roughly up to 20%), due to bypass of vital security component called Java Card firewall. However, such an array is then shared between **all** instances installed from the same package, resulting in a potential security problem. We do not use this optimization. If interested in such a speedup, make Bignat_Helper and ECPoint_Helper attributes _static_ and address them from code directly as Bignat_Helper.attribute_name. 
 
 ```` java
-// Excerp from OCConfig constructor
+// Excerp from ECConfig constructor
 ... 
 memAlloc = new ObjectAllocator();
 memAlloc.setAllAllocatorsRAM(); // default behavior, all helper arrays in RAM
