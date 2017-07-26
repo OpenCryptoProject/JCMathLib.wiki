@@ -13,6 +13,8 @@ The JCMathLib requires the following features to be supported by used smart card
   * If not supported, Bignat and Integer operations can be used but _not_ ECPoint operations. 
 * Support for KeyAgreement with plain (not hashed) output (ALG_EC_SVDP_DH_PLAIN) **[only newer cards]**.
   * If not supported, ECPoint.multiplication() with large scalar _cannot_ be used.
+* Support for EC signature computation (any hash function, e.g., Signature.ALG_ECDSA_SHA_256) **[common on newer cards]**.
+  *  If not supported, ECPoint.multiplication() with large scalar _cannot_ be used.
 * Enough RAM memory to store helper arrays and objects. For 256 bits EC, about 1KB is required **[common]**. 
   * If enough RAM is not available, (part of) helpers can be allocated in EEPROM in exchange for a lower computation speed. 
 
