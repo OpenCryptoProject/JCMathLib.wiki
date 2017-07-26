@@ -26,7 +26,8 @@ public class PM {
 ```` 
 3. A developer provides applet AID and APDU command(s) which will trigger the visit to measured code (now including performance traps).
 ```` java
-CommandAPDU cmd = new CommandAPDU(0xB0, 0x11, 0x00, 0x00, 0x00); // Define valid APDU to trigger target on-card operation 
+// Define valid APDU to trigger target on-card operation 
+CommandAPDU cmd = new CommandAPDU(0xB0, 0x11, 0x00, 0x00, 0x00); 
 ````
 4. Target card is converted and loaded with applet with personalized performance traps using suitable tool, e.g., [GlobalPlatformPro](https://github.com/martinpaljak/GlobalPlatformPro)
 5. Client-side testing application is executed. The target operation is executed multiple times, but with different performance trap ID set. As a result, on-card operation is prematurely interrupted on the specified performance trap. The corresponding client-side measurements are collected and processed to compute time difference between consequtive traps.
