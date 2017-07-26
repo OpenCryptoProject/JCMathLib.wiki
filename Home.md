@@ -1,4 +1,4 @@
-# Welcome to the JCMathLib cryptographic library wiki
+# JCMathLib cryptographic library for Java Card
 
 The JCMathLib is focused on the provision of low-level operations with large numbers (Bignat, Integer) and ECPoints which executes reasonably fast and requires only a decent amount of resources (especially transient RAM which is a scarse resource). The implementation is fully based on the public Java Card API and requires no proprietary functions.
 
@@ -20,6 +20,10 @@ The table below provides the performance of EC operations as measured on real sm
 | add(256b)     | 2995 ms |  ? ms | 2747 ms |
 | negation()    | 112 ms |  ? ms | 94 ms |
 | multiplication(256b) | 4157 ms |  ? ms | 3854 ms |
+
+Notes: 
+* Time for randomize() operation is very close to the native performance of the used card. 
+* Time for multiplication with scalar can be improved close to native performance if card supports KeyAgreement.ALG_EC_SVDP_DH_PLAIN_XY 
 
 TODO: measurements for Bignat
 
