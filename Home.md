@@ -109,15 +109,6 @@ ech = new ECPoint_Helper(this);
 * Example use for ECPoint operations
 * Example use for Bignat and Integer operations
 
-## Performance profiler
-  * Prerequisities and caveats
-  * Setup and execution
-  * How to intepret results
-   
-
-
- 
-
 ### Important: Java Card programming is not exactly equal to standard Java  
 Note that Java Card programming is different from standard Java programming although basic Java Card applet can be compiled using _javac_ tool. The list of notable differences can be found in Java Card documentation, but the most important ones are:
 * Memory is very limited (especially fast transient RAM), an allocation is slow and garbage collection can be completely missing. As a result, all require arrays and objects are usually allocated in the applet constructor and reused during the whole lifetime of an applet on a card. 
