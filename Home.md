@@ -22,7 +22,7 @@ The JCMathLib requires the following features to be supported by used smart card
 The table below provides the performance of EC operations as measured on real smart cards. Provided measurements are an average from 1000 operation runs.
 
 | ECPoint operations (256b) | NXP J2E081 | NXP J2D081 | G&D Smartcafe 6.0 | 
-| ------------- |:-------------:| -----:| ----:|
+| ------------- |-------------:| -----:| ----:|
 | randomize()   | 998 ms | 798 ms  | 617 ms |
 | add(256b)     | 2995 ms |  2892 ms | 2747 ms |
 | negation()    | 112 ms |  109 ms | 94 ms |
