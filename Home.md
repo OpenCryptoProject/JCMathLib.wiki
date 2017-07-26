@@ -19,7 +19,9 @@ The JCMathLib requires the following features to be supported by used smart card
   * If enough RAM is not available, (part of) helpers can be allocated in EEPROM in exchange for a lower computation speed. 
 
 ## Performance and memory overhead
-The table below provides the performance of EC operations as measured on real smart cards. Provided measurements are an average from 1000 operation runs.
+
+### Speed of operations
+The table below provides the performance of EC operations as measured on real smart cards. Provided measurements are an average out of 1000 operation runs.
 
 | ECPoint operations (256b) | NXP J2E081 | NXP J2D081 | G&D Smartcafe 6.0 | 
 | ------------- |-------------:| -----:| ----:|
@@ -34,11 +36,20 @@ Notes:
 
 TODO: measurements for Bignat
 
-| JCMathLib (256b) | NXP J2E081 | NXP J2D081 | G&D Smartcafe 6.0 | 
-| RAM required   | 1144 B | 1152 B  | 923 B |
+### RAM memory overhead of the library and separate objects
+JCSystem.getAvailableMemory() method is used to obtain free memory before and after allocation of target object.
+The memory overhead of whole JCMathLib (helper arrays and objects) is measured in configuration set to support 256 bits EC.  
+Memory requirements neccessary to use single ECPoint and Bignat is also enumrated (both set to work with 256b values).
+
+|               | NXP J2E081 | NXP J2D081 | G&D Smartcafe 6.0 | 
+| ------------- |-------------:| -----:| ----:|
+| JCMathLib(256b) | 1144 B | 1152 B  | 923 B |
+| new ECPoint(256b) | 0* B | 0* B  | 0* B |
+| new Bignat(256b) | 32 B | 32 B  | 32 B |
 
 Notes: 
 * For all cards, helper arrays of the same lengths are allocated. The difference in the memory consumption between different cards is probably caused by the different internal handling of memory consumed by cryptographic engines and key objects which are also allocated by JCMathLib library. 
+* 0 bytes required for single ECPoint is caused by internal storage of ECPoint value in KeyPair object. The KeyPair is stored in EEPROM hence no RAM overhead.
 
 ## Compilation, upload, dependencies 
   * ant-javacard
