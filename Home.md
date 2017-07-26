@@ -27,7 +27,7 @@ The table below provides the performance of EC operations as measured on real sm
 | multiplication(256b) | 4157 ms |  ? ms | 3854 ms |
 
 Notes: 
-* Time for randomize() operation is very close to the native performance of the used card. 
+* Time for randomize() operation is very close to the native performance offered by used card. 
 * Time for multiplication with scalar can be improved close to native performance if card supports KeyAgreement.ALG_EC_SVDP_DH_PLAIN_XY 
 
 TODO: measurements for Bignat
