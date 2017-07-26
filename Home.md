@@ -48,7 +48,7 @@ The memory overhead of whole JCMathLib (helper arrays and objects) is measured i
 
 Notes: 
 * For all cards, helper arrays of the same lengths are allocated. The difference in the memory consumption between different cards is probably caused by the different internal handling of memory consumed by cryptographic engines and key objects which are also allocated by JCMathLib library. 
-* 0 bytes required for single ECPoint is caused by internal storage of ECPoint value in KeyPair object. The KeyPair is stored in EEPROM hence no RAM overhead.
+* Counter-intuitive 0 bytes overhead for ECPoint class is caused by the internal storage of ECPoint value in KeyPair object. The KeyPair itself is persistent and therefore stored in EEPROM hence resulting in no RAM overhead.
 
 ## Compilation, upload, dependencies 
   * ant-javacard
