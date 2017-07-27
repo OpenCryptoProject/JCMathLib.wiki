@@ -34,7 +34,16 @@ Notes:
 * Time for randomize() operation is very close to the native performance offered by used card. 
 * Time for multiplication with scalar can be improved close to native performance if card supports KeyAgreement.ALG_EC_SVDP_DH_PLAIN_XY 
 
-TODO: measurements for Bignat
+| Bignat operations | NXP J2E081 | NXP J2D081 | G&D Smartcafe 6.0 | 
+| ------------- |-------------:| -----:| ----:|
+| add(256b)   | 7 ms | 10 ms  | 10 ms |
+| subtract(256b) | 14 ms | 22 ms  | 11 ms |
+| multiplication(256b)    | 112 ms | 113 ms | 117 ms |
+| mod(256b)    | 30 ms |  31 ms | 23 ms |
+| mod_add(256b, 256b) | 71 ms |  72 ms | 38 ms |
+| mod_mult(256b, 256b) | 872 ms |  855 ms | 921 ms |
+| mod_exp(2, 256b) | 766 ms |  697 ms | 667 ms |
+ 
 
 ### RAM memory overhead of the library and separate objects
 JCSystem.getAvailableMemory() method is used to obtain free memory before and after allocation of target object.
@@ -49,14 +58,6 @@ The memory overhead of whole JCMathLib (helper arrays and objects) is measured i
 Notes: 
 * For all cards, helper arrays of the same lengths are allocated. The difference in the memory consumption between different cards is probably caused by the different internal handling of memory consumed by cryptographic engines and key objects which are also allocated by JCMathLib library. 
 * Counter-intuitive 0 bytes overhead for ECPoint class is caused by the internal storage of ECPoint value in KeyPair object. The KeyPair itself is persistent and therefore stored in EEPROM hence resulting in no RAM overhead.
-
-## Compilation, upload, dependencies 
-  * ant-javacard
-  * GlobalPlatformPro
-
-## Examples
-* Example use for ECPoint operations
-* Example use for Bignat and Integer operations
 
 ### Important: Java Card programming is not exactly equal to standard Java  
 Note that Java Card programming is different from standard Java programming although basic Java Card applet can be compiled using _javac_ tool. The list of notable differences can be found in Java Card documentation, but the most important ones are:
