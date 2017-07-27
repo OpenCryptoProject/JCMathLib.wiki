@@ -40,10 +40,10 @@ Notes:
 | subtract(256b) | 14 ms | 22 ms  | 11 ms |
 | multiplication(256b)    | 112 ms | 113 ms | 117 ms |
 | mod(256b)    | 30 ms |  31 ms | 23 ms |
-| mod_add(256b, 256b) | 71 ms |  72 ms | 38 ms |
+| mod_add(256b, 256b) | 71 ms |  72 ms | 56 ms |
 | mod_mult(256b, 256b) | 872 ms |  855 ms | 921 ms |
 | mod_exp(2, 256b) | 766 ms |  697 ms | 667 ms |
- 
+
 
 ### RAM memory overhead of the library and separate objects
 JCSystem.getAvailableMemory() method is used to obtain free memory before and after allocation of target object.
