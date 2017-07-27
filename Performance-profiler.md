@@ -66,6 +66,5 @@ The performance profiler requires few properties:
 * The method must be callable repeatedly. A separate call is performed for every performance trap. If the method is not accessible after premature interruption (caused by performance trap) due to some logical locking, a developer should send an additional command to "unlock" method before next performance call.
 * On-card operations sometimes naturally fluctuate even with exactly same input data (e.g., due to non-deterministic card protection mechanism or occasional garbage collection). Such a fluctuation is introduced measurement error which can be by detected and possibly corrected by repeated profiling sessions with the utilization of mean values from series of measurements instead of a single one.
 
-### How to interpret results
-TODO
+
  
