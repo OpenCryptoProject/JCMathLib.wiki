@@ -67,5 +67,5 @@ Note that Java Card programming is different from standard Java programming alth
 * For performance reasons, copy-free programming is preferred. Instead of creating new and new arrays with intermediate results, the in-place modification is performed with array passed together with start offset and data length. Dedicated methods from JCSystem class are used for fast memory operations like copy or fill or arrays. 
 * As a card environment defends itself against an adversary, it also makes difficult to debug and profile applet on a card. As a result, a code is usually first debugged in a simulator. But as a simulator itself is never a perfect representation of real card, execution on real hardware usually requires additional debugging. 
  
-So don't be surprised to see some deviations from good Java programming practices. But if you will spot something incorrect, let us know please - possibly by pull request? :)
+So don't be surprised to see some deviations from good Java programming practices. But if you spot something incorrect, let us know please - possibly with a pull request? :)
 
